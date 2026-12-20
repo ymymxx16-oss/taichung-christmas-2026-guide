@@ -3,116 +3,246 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>🎄 2026 台中聖誕親子遊手冊｜12/25–12/27</title>
+  <title>🎄 2026 台中聖誕親子小旅行｜12/25–12/27 互動手冊</title>
   <meta name="description" content="新竹出發兩大一小台中聖誕親子遊互動手冊：后豐鐵馬道、勤美聖誕村、九九峰動物樂園、台中耶誕嘉年華、必吃必買、停車門票與行李清單。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fffbf7;
+      --bg: #faf6f0;
       --surface: #ffffff;
-      --surface-soft: #f8f3ec;
-      --border: #e9dfd2;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --green: #1b4332;
-      --green-soft: #e8f3ee;
-      --red: #c1121f;
-      --red-soft: #fdecec;
-      --gold: #b45309;
-      --gold-soft: #fef3c7;
-      --link: #0f5132;
-      --radius: 16px;
-      --shadow: 0 2px 10px rgba(27, 67, 50, 0.06);
+      --surface-warm: #f5eee4;
+      --border: #e7dccb;
+      --text: #1c2420;
+      --text-soft: #4a5550;
+      --muted: #6c7570;
+      --pine: #16382b;
+      --pine-mid: #235340;
+      --pine-soft: #e9f2ee;
+      --berry: #a4242b;
+      --berry-soft: #fbecee;
+      --gold: #b07d2b;
+      --gold-soft: #fdf4e3;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow-soft: 0 10px 30px rgba(22, 56, 43, 0.07);
+      --shadow-card: 0 4px 18px rgba(22, 56, 43, 0.05);
+      --fs-base: 17px;
+      --fs-sm: 15px;
+      --fs-xs: 14px;
+      --fs-title: 19px;
+      --fs-h2: 24px;
     }
+
+    html.large-text {
+      --fs-base: 20px;
+      --fs-sm: 17.5px;
+      --fs-xs: 16px;
+      --fs-title: 22px;
+      --fs-h2: 27px;
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      background: var(--bg);
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(176, 125, 43, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--text);
-      line-height: 1.55;
-      font-size: 14px;
-      padding-bottom: 48px;
+      font-size: var(--fs-base);
+      line-height: 1.75;
+      padding-bottom: 72px;
+      overflow-x: hidden;
     }
-    a { color: var(--link); text-decoration: none; }
-    .container { max-width: 720px; margin: 0 auto; padding: 0 14px; }
 
-    /* Hero Header */
+    h1, h2, h3, .serif {
+      font-family: "Noto Serif TC", Georgia, serif;
+    }
+
+    a { color: var(--pine); text-decoration: none; }
+
+    /* ===== HERO ===== */
     .hero {
-      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 65%, #3d7a5c 100%);
+      position: relative;
+      min-height: 490px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #10251d;
+    }
+    @media (min-width: 720px) {
+      .hero { min-height: 560px; }
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('./hero.jpg') center 38% / cover no-repeat;
+      transform: scale(1.03);
+      animation: gentleZoom 22s ease-in-out infinite alternate;
+    }
+    @keyframes gentleZoom {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.09); }
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(12, 31, 24, 0.18) 0%,
+        rgba(12, 31, 24, 0.42) 45%,
+        rgba(12, 31, 24, 0.88) 85%,
+        rgba(12, 31, 24, 0.96) 100%
+      );
+    }
+    #snow-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
       color: #fff;
-      padding: 20px 14px 18px;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-      box-shadow: 0 6px 20px rgba(27, 67, 50, 0.18);
     }
-    .hero-inner { max-width: 720px; margin: 0 auto; }
-    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fef3c7;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 2px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-    .hero h1 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 800; }
-    .hero-sub { margin: 6px 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.88); }
-    .btn-hotel {
-      flex-shrink: 0;
-      background: #fff;
-      color: var(--green);
+    .hero-kicker {
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #f3d58d;
       font-weight: 700;
-      font-size: 12px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-      white-space: nowrap;
+      margin-bottom: 10px;
     }
-    .btn-hotel:active { transform: scale(0.97); }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(32px, 8vw, 48px);
+      line-height: 1.25;
+      letter-spacing: 0.06em;
+      font-weight: 900;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    .hero-sub {
+      margin: 12px 0 0;
+      font-size: var(--fs-base);
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f3d58d;
+      color: #16382b;
+      font-weight: 700;
+      font-size: var(--fs-sm);
+      padding: 12px 20px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      font-weight: 600;
+      font-size: var(--fs-sm);
+      padding: 12px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-ghost:active { transform: scale(0.97); }
 
-    /* Weather Row */
+    /* ===== WRAPPER ===== */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* ===== WEATHER RIBBON (Overlapping Hero) ===== */
+    .weather-box {
+      position: relative;
+      z-index: 5;
+      margin-top: -36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
     .weather-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .weather-grid { grid-template-columns: 1fr; gap: 10px; }
+    }
+    .weather-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface-warm);
+      border-radius: 14px;
+    }
+    @media (min-width: 561px) {
+      .weather-item { flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+    .w-day { font-size: var(--fs-sm); font-weight: 700; color: var(--pine); }
+    .w-temp { font-size: 20px; font-weight: 900; color: var(--berry); font-family: "Noto Serif TC", serif; }
+    .w-desc { font-size: var(--fs-xs); color: var(--text-soft); }
+    .weather-note {
       margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: var(--fs-sm);
+      color: var(--text-soft);
     }
-    .weather-card {
-      background: rgba(255, 255, 255, 0.13);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 12px;
-      padding: 8px 10px;
-    }
-    .weather-day { font-size: 12px; font-weight: 700; opacity: 0.95; }
-    .weather-temp { font-size: 13px; font-weight: 800; color: #fde68a; margin-top: 2px; }
-    .weather-desc { font-size: 11px; opacity: 0.86; margin-top: 2px; line-height: 1.35; }
-    .weather-tip {
-      margin-top: 10px;
-      font-size: 12px;
-      background: rgba(0, 0, 0, 0.16);
-      padding: 8px 10px;
-      border-radius: 10px;
-      color: rgba(255, 255, 255, 0.95);
-    }
+    .weather-note strong { color: var(--pine); }
 
-    /* Sticky Nav */
-    .nav-wrap {
+    /* ===== STICKY NAV ===== */
+    .nav-sticky {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(255, 251, 247, 0.94);
-      backdrop-filter: blur(8px);
+      z-index: 40;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 0;
-      margin-top: 8px;
+      margin-top: 18px;
+    }
+    .nav-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
     .nav-tabs {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 0 14px;
+      flex: 1;
       display: flex;
       gap: 8px;
       overflow-x: auto;
@@ -121,29 +251,45 @@
     .nav-tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
       flex: 0 0 auto;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 13px;
+      font-size: var(--fs-sm);
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 10px 18px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
     }
     .tab-btn.active {
-      background: var(--red);
+      background: var(--pine);
       color: #fff;
-      border-color: var(--red);
-      box-shadow: 0 3px 10px rgba(193, 18, 31, 0.22);
+      border-color: var(--pine);
+      box-shadow: 0 4px 12px rgba(22, 56, 43, 0.22);
+    }
+    .font-toggle {
+      flex-shrink: 0;
+      border: 1.5px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .font-toggle.on {
+      background: var(--gold);
+      color: #fff;
     }
 
-    /* Sub-filter pills */
+    /* ===== SUB PILLS ===== */
     .pill-row {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       overflow-x: auto;
-      padding: 12px 0 4px;
+      padding: 18px 0 6px;
       scrollbar-width: none;
     }
     .pill-row::-webkit-scrollbar { display: none; }
@@ -151,183 +297,289 @@
       flex: 0 0 auto;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 12px;
+      color: var(--text-soft);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      padding: 8px 16px;
       border-radius: 999px;
       cursor: pointer;
     }
     .pill.active {
-      background: var(--green);
+      background: var(--berry);
       color: #fff;
-      border-color: var(--green);
+      border-color: var(--berry);
     }
 
-    /* Cards & Sections */
-    .panel { display: none; padding-top: 12px; }
-    .panel.active { display: block; }
-    .card {
+    /* ===== PANELS ===== */
+    .panel { display: none; padding-top: 8px; }
+    .panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== EDITORIAL CHAPTERS (DAYS) ===== */
+    .chapter {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      margin: 16px 0 22px;
+      box-shadow: var(--shadow-card);
     }
-    .card-header {
+    @media (max-width: 520px) {
+      .chapter { padding: 20px 16px; }
+    }
+    .chapter-head {
       display: flex;
+      align-items: flex-end;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1.5px solid var(--surface-warm);
       flex-wrap: wrap;
     }
-    .card-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--green); }
-    .tag {
-      font-size: 11px;
+    .chapter-num {
+      font-family: "Noto Serif TC", serif;
+      font-size: 14px;
       font-weight: 700;
-      padding: 3px 9px;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .chapter-title {
+      margin: 0;
+      font-size: var(--fs-h2);
+      color: var(--pine);
+      line-height: 1.35;
+    }
+    .chapter-badge {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
+      background: var(--pine-soft);
+      color: var(--pine);
     }
-    .tag.red { background: var(--red-soft); color: var(--red); }
-    .tag.gold { background: var(--gold-soft); color: var(--gold); }
+    .chapter-badge.berry { background: var(--berry-soft); color: var(--berry); }
+    .chapter-badge.gold { background: var(--gold-soft); color: var(--gold); }
 
-    /* Timeline */
-    .timeline { display: flex; flex-direction: column; gap: 14px; }
+    /* ===== VERTICAL EDITORIAL TIMELINE ===== */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold) 0%, var(--border) 100%);
+    }
     .stop {
+      position: relative;
+    }
+    .stop::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 7px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid var(--berry);
+      box-shadow: 0 0 0 3px var(--surface);
+    }
+    .stop-meta {
       display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-    .time-col {
-      width: 50px;
-      flex-shrink: 0;
-      font-weight: 800;
-      font-size: 13px;
-      color: var(--red);
-      padding-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-    .stop-body {
-      flex: 1;
-      min-width: 0;
-      background: var(--surface-soft);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .stop-head {
-      display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
     }
-    .stop-name { font-weight: 700; font-size: 14px; color: var(--text); }
-    .stop-desc { margin: 4px 0 0; font-size: 12.5px; color: #4b5563; }
+    .stop-time {
+      font-size: var(--fs-sm);
+      font-weight: 800;
+      color: var(--berry);
+      letter-spacing: 0.04em;
+    }
+    .stop-title {
+      margin: 2px 0 6px;
+      font-size: var(--fs-title);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .stop-desc {
+      margin: 0;
+      font-size: var(--fs-sm);
+      color: var(--text-soft);
+    }
+    .stop-desc strong { color: var(--pine); }
+
     .map-btn {
-      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      font-size: 12px;
+      gap: 5px;
+      font-size: var(--fs-xs);
       font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: #fff;
-      border: 1px solid #d6cbbd;
-      color: var(--green);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--pine-soft);
+      color: var(--pine);
       white-space: nowrap;
+      transition: background 0.15s ease, transform 0.12s ease;
     }
-    .map-btn:active { background: var(--green-soft); }
+    .map-btn:hover { background: #d6e9e0; }
+    .map-btn:active { transform: scale(0.96); }
 
-    /* Grid cards */
+    /* ===== CLEAN 2-COL GRID ===== */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 14px;
+      margin-top: 12px;
     }
-    @media (min-width: 560px) {
+    @media (min-width: 640px) {
       .grid-2 { grid-template-columns: repeat(2, 1fr); }
     }
-    .mini-card {
-      background: var(--surface-soft);
+    .item-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
-    .mini-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .mini-title { font-weight: 700; font-size: 14px; }
-    .mini-note { font-size: 12.5px; color: #4b5563; margin: 0; }
+    .item-card-soft {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .item-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .item-title {
+      font-size: var(--fs-title);
+      font-weight: 700;
+      color: var(--pine);
+      line-height: 1.35;
+    }
+    .item-desc {
+      margin: 0;
+      font-size: var(--fs-sm);
+      color: var(--text-soft);
+    }
 
-    /* Checklist */
-    .progress-wrap {
+    /* ===== CHECKLISTS ===== */
+    .progress-track {
       width: 100%;
-      height: 8px;
-      background: var(--surface-soft);
+      height: 10px;
+      background: var(--surface-warm);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
+      margin-bottom: 18px;
     }
-    .progress-bar {
+    .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--green), #2d6a4f);
       width: 0%;
-      transition: width 0.2s ease;
+      background: linear-gradient(90deg, var(--pine), #2e7d5b);
+      border-radius: 999px;
+      transition: width 0.25s ease;
     }
-    .check-list { display: flex; flex-direction: column; gap: 8px; }
-    .check-item {
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .check-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--surface-warm);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .check-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+    .check-left input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      accent-color: var(--pine);
+      flex-shrink: 0;
       cursor: pointer;
     }
-    .check-left { display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1; }
-    .check-left input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+    .check-main {
+      font-size: var(--fs-base);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .check-sub {
+      font-size: var(--fs-xs);
+      color: var(--text-soft);
       margin-top: 2px;
-      accent-color: var(--green);
-      flex-shrink: 0;
     }
-    .check-text.done { text-decoration: line-through; opacity: 0.55; }
-    .check-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .is-done { text-decoration: line-through; opacity: 0.5; }
 
-    /* Add custom item */
-    .add-row {
+    .add-form {
       display: flex;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 10px;
+      margin-top: 16px;
     }
-    .add-row input {
+    .add-form input {
       flex: 1;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 13px;
+      min-width: 0;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: var(--fs-sm);
       background: #fff;
       color: var(--text);
     }
-    .add-row button {
-      background: var(--green);
-      color: #fff;
+    .add-form button {
+      flex-shrink: 0;
       border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 13px;
+      border-radius: 12px;
+      padding: 12px 18px;
+      background: var(--pine);
+      color: #fff;
+      font-size: var(--fs-sm);
       font-weight: 700;
       cursor: pointer;
     }
@@ -335,30 +587,32 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 18px;
+      padding: 4px 8px;
       cursor: pointer;
-      padding: 2px 6px;
     }
 
-    /* Ticket links */
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    /* ===== TICKET BUTTONS ===== */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
     .btn-outline {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--green);
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pine);
       background: #fff;
-      color: var(--green);
-      font-size: 12.5px;
+      color: var(--pine);
+      font-size: var(--fs-sm);
       font-weight: 700;
     }
-    .footer-note {
+
+    footer {
       text-align: center;
-      font-size: 12px;
+      margin-top: 32px;
+      padding: 0 18px;
+      font-size: var(--fs-xs);
       color: var(--muted);
-      margin-top: 20px;
     }
   </style>
 </head>
@@ -366,49 +620,68 @@
 
   <!-- HERO -->
   <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-top">
-        <div>
-          <span class="badge">🎄 2026 聖誕親子行前手冊</span>
-          <h1>台中兩大一小聖誕小旅行</h1>
-          <p class="hero-sub">12/25（五）～ 12/27（日）｜新竹開車出發｜連住兩晚：豐邑逢甲商旅</p>
-        </div>
-        <a class="btn-hotel" href="https://www.google.com/maps/search/?api=1&query=%E8%B1%90%E9%82%91%E9%80%A2%E7%94%B2%E5%95%86%E6%97%85" target="_blank" rel="noopener noreferrer">📍 飯店導航</a>
-      </div>
-
-      <div class="weather-grid">
-        <div class="weather-card">
-          <div class="weather-day">12/25（五）</div>
-          <div class="weather-temp">⛅ 15–22°C</div>
-          <div class="weather-desc">多雲到晴・傍晚轉涼</div>
-        </div>
-        <div class="weather-card">
-          <div class="weather-day">12/26（六）</div>
-          <div class="weather-temp">☀️ 12–20°C</div>
-          <div class="weather-desc">乾冷晴朗・溫差大</div>
-        </div>
-        <div class="weather-card">
-          <div class="weather-day">12/27（日）</div>
-          <div class="weather-temp">⛅ 12–20°C</div>
-          <div class="weather-desc">多雲到晴・早晚冷</div>
-        </div>
-      </div>
-
-      <div class="weather-tip">
-        🧥 <strong>穿搭提醒（氣象署 12/20 預報）：</strong>中南部降雨機率低，適合騎車＆動物園！但冷氣團影響早晚偏冷、水岸風大，務必採洋蔥式穿搭，備妥防風外套、毛帽、圍巾與暖暖包。
+    <div class="hero-bg"></div>
+    <div class="hero-scrim"></div>
+    <canvas id="snow-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-kicker">2026.12.25 — 12.27 · TAICHUNG CHRISTMAS</div>
+      <h1>台中聖誕親子小旅行</h1>
+      <p class="hero-sub">新竹出發 · 兩大一小 · 連住兩晚「豐邑逢甲商旅」</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://www.google.com/maps/search/?api=1&query=%E8%B1%90%E9%82%91%E9%80%A2%E7%94%B2%E5%95%86%E6%97%85" target="_blank" rel="noopener noreferrer">
+          📍 導航至豐邑逢甲商旅
+        </a>
+        <button type="button" class="btn-ghost" id="jump-itinerary">
+          📅 查看三日行程 ↓
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- STICKY TABS -->
-  <div class="nav-wrap">
-    <nav class="nav-tabs" role="tablist">
-      <button class="tab-btn active" data-tab="itinerary">📅 三日行程</button>
-      <button class="tab-btn" data-tab="food">🍜 美食餐廳</button>
-      <button class="tab-btn" data-tab="souvenirs">🎁 伴手禮</button>
-      <button class="tab-btn" data-tab="logistics">🅿️ 停車門票</button>
-      <button class="tab-btn" data-tab="checklist">🌧️ 雨備行李</button>
-    </nav>
+  <!-- WEATHER RIBBON -->
+  <div class="container">
+    <section class="weather-box" aria-label="天氣預報">
+      <div class="weather-grid">
+        <div class="weather-item">
+          <div>
+            <div class="w-day">12/25（五）聖誕節</div>
+            <div class="w-desc">多雲到晴・傍晚轉涼</div>
+          </div>
+          <div class="w-temp">⛅ 15–22°C</div>
+        </div>
+        <div class="weather-item">
+          <div>
+            <div class="w-day">12/26（六）</div>
+            <div class="w-desc">乾冷晴朗・水岸風冷</div>
+          </div>
+          <div class="w-temp">☀️ 12–20°C</div>
+        </div>
+        <div class="weather-item">
+          <div>
+            <div class="w-day">12/27（日）北返</div>
+            <div class="w-desc">多雲到晴・早晚偏冷</div>
+          </div>
+          <div class="w-temp">⛅ 12–20°C</div>
+        </div>
+      </div>
+      <div class="weather-note">
+        🧥 <strong>氣象署 12/20 預報提醒：</strong>台中與南投降雨機率低，非常適合騎鐵馬道與去九九峰！但冷氣團影響早晚偏冷、水岸風大，請採洋蔥式穿搭，備妥防風厚外套、毛帽、圍巾與暖暖包。
+      </div>
+    </section>
+  </div>
+
+  <!-- STICKY NAVIGATION -->
+  <div class="nav-sticky" id="nav-anchor">
+    <div class="nav-inner">
+      <nav class="nav-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="itinerary">📅 三日行程</button>
+        <button type="button" class="tab-btn" data-tab="food">🍜 美食餐廳</button>
+        <button type="button" class="tab-btn" data-tab="souvenirs">🎁 必買伴手禮</button>
+        <button type="button" class="tab-btn" data-tab="logistics">🅿️ 停車門票</button>
+        <button type="button" class="tab-btn" data-tab="checklist">🌧️ 雨備行李</button>
+      </nav>
+      <button type="button" id="font-toggle" class="font-toggle" aria-label="切換大字模式">A+ 大字</button>
+    </div>
   </div>
 
   <main class="container">
@@ -416,150 +689,141 @@
     <!-- PANEL 1: ITINERARY -->
     <section id="panel-itinerary" class="panel active">
       <div class="pill-row">
-        <button class="pill active" data-day="all">全部三天</button>
-        <button class="pill" data-day="d1">Day 1（12/25 五）</button>
-        <button class="pill" data-day="d2">Day 2（12/26 六）</button>
-        <button class="pill" data-day="d3">Day 3（12/27 日）</button>
+        <button type="button" class="pill active" data-day="all">全部三天</button>
+        <button type="button" class="pill" data-day="d1">Day 1 · 12/25（五）</button>
+        <button type="button" class="pill" data-day="d2">Day 2 · 12/26（六）</button>
+        <button type="button" class="pill" data-day="d3">Day 3 · 12/27（日）</button>
       </div>
 
-      <!-- Day 1 -->
-      <article class="card day-card" data-day-card="d1">
-        <div class="card-header">
-          <h2 class="card-title">Day 1｜12/25（五）聖誕節</h2>
-          <span class="tag">新竹南下不走回頭路</span>
+      <!-- DAY 1 -->
+      <article class="chapter day-card" data-day-card="d1">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">CHAPTER 01 · 12/25（五）聖誕節</div>
+            <h2 class="chapter-title">后豐鐵馬道 × 勤美聖誕村 × 逢甲夜市</h2>
+          </div>
+          <span class="chapter-badge">新竹南下不走回頭路</span>
         </div>
         <div class="timeline">
           <div class="stop">
-            <div class="time-col">08:40</div>
-            <div class="stop-body">
-              <div class="stop-head"><span class="stop-name">新竹出發南下</span></div>
-              <p class="stop-desc">避開竹科早高峰，走國道 3 號（或國道 1 號）接國道 4 號下豐原端，車程約 50–60 分鐘。</p>
-            </div>
+            <div class="stop-meta"><span class="stop-time">08:40</span></div>
+            <h3 class="stop-title">新竹出發南下</h3>
+            <p class="stop-desc">避開竹科上班尖峰，走國道 3 號（或國道 1 號）接國道 4 號下豐原端，車程約 50–60 分鐘。</p>
           </div>
           <div class="stop">
-            <div class="time-col">09:45</div>
-            <div class="stop-body">
-              <div class="stop-head">
-                <span class="stop-name">后豐鐵馬道（電動親子車）</span>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E9%8C%B3%E7%A7%9F%E8%BB%8A+%E8%B1%90%E5%8E%9F%E5%BA%97" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
-              </div>
-              <p class="stop-desc">週五平日人少好騎、避開假日四輪車管制！租車行免費停車，推薦租<strong>兩輪電動親子車（約 300–400 元）</strong>。精華段：花梁鋼橋 → 九號隧道（1.2km 舊火車隧道避風）→ 后里馬場折返，約 2–2.5 小時。</p>
+            <div class="stop-meta">
+              <span class="stop-time">09:45</span>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E9%8C%B3%E7%A7%9F%E8%BB%8A+%E8%B1%90%E5%8E%9F%E5%BA%97" target="_blank" rel="noopener noreferrer">🗺️ 導航至租車區</a>
             </div>
+            <h3 class="stop-title">后豐鐵馬道（電動親子車）</h3>
+            <p class="stop-desc">週五平日人少好騎、避開假日四輪車管制！租車行免費停車，推薦租<strong>兩輪電動親子車（約 300–400 元）</strong>。精華段：花梁鋼橋 → 九號隧道（1.2km 舊火車隧道避風）→ 后里馬場折返，約 2–2.5 小時。</p>
           </div>
           <div class="stop">
-            <div class="time-col">12:30</div>
-            <div class="stop-body">
-              <div class="stop-head">
-                <span class="stop-name">豐原午餐（廟東夜市 或 梨子咖啡館）</span>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%B1%90%E5%8E%9F%E5%BB%9F%E6%9D%B1%E5%A4%9C%E5%B8%82" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
-              </div>
-              <p class="stop-desc">想吃道地小吃去廟東（清水排骨麵、肉丸、金樹鳳梨冰）；想坐舒服又有兒童區推「梨子咖啡館豐原店」。</p>
+            <div class="stop-meta">
+              <span class="stop-time">12:30</span>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%B1%90%E5%8E%9F%E5%BB%9F%E6%9D%B1%E5%A4%9C%E5%B8%82" target="_blank" rel="noopener noreferrer">🗺️ 導航至廟東</a>
             </div>
+            <h3 class="stop-title">豐原午餐（廟東夜市 或 梨子咖啡館）</h3>
+            <p class="stop-desc">想吃在地小吃去廟東（清水排骨麵、正老牌肉丸、金樹鳳梨冰）；想坐舒服又有兒童區推<strong>「梨子咖啡館豐原店」</strong>。</p>
           </div>
           <div class="stop">
-            <div class="time-col">15:00</div>
-            <div class="stop-body">
-              <div class="stop-head">
-                <span class="stop-name">2026 勤美草悟聖誕村 ＆ 審計新村</span>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=PARK2%E8%8D%89%E6%82%9F%E5%BB%A3%E5%A0%B4" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
-              </div>
-              <p class="stop-desc">15:00「壞聖誕俱樂部」市集開逛、順買旅禾泡芙；<strong>17:00 點燈</strong>，漫步 250 公尺銀白森林光廊「光之道」拍全家福！</p>
+            <div class="stop-meta">
+              <span class="stop-time">15:00</span>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=PARK2%E8%8D%89%E6%82%9F%E5%BB%A3%E5%A0%B4" target="_blank" rel="noopener noreferrer">🗺️ 導航至勤美</a>
             </div>
+            <h3 class="stop-title">2026 勤美草悟聖誕村 ＆ 審計新村</h3>
+            <p class="stop-desc">15:00「壞聖誕俱樂部」市集開逛、順遊審計新村吃旅禾泡芙；<strong>17:00 點燈</strong>，漫步 250 公尺銀白森林光廊「光之道」拍全家福！</p>
           </div>
           <div class="stop">
-            <div class="time-col">18:45</div>
-            <div class="stop-body">
-              <div class="stop-head">
-                <span class="stop-name">豐邑逢甲商旅 Check-in ＋ 逛逢甲夜市</span>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%B1%90%E9%82%91%E9%80%A2%E7%94%B2%E5%95%86%E6%97%85" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
-              </div>
-              <p class="stop-desc">建議從西屯路二段／青海路切入飯店停車場避開夜市人潮。放完行李步行吃晚餐，小孩累了隨時回房休息。</p>
+            <div class="stop-meta">
+              <span class="stop-time">18:45</span>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%B1%90%E9%82%91%E9%80%A2%E7%94%B2%E5%95%86%E6%97%85" target="_blank" rel="noopener noreferrer">🗺️ 導航至飯店</a>
             </div>
+            <h3 class="stop-title">豐邑逢甲商旅 Check-in ＋ 步行逛逢甲夜市</h3>
+            <p class="stop-desc">建議從西屯路二段／青海路切入飯店停車場避開夜市人潮。放完行李步行吃晚餐，小孩走累了隨時回房休息。</p>
           </div>
         </div>
       </article>
 
-      <!-- Day 2 -->
-      <article class="card day-card" data-day-card="d2">
-        <div class="card-header">
-          <h2 class="card-title">Day 2｜12/26（六）動物 × 耶誕燈海</h2>
-          <span class="tag red">石虎家族壓軸日</span>
+      <!-- DAY 2 -->
+      <article class="chapter day-card" data-day-card="d2">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">CHAPTER 02 · 12/26（六）</div>
+            <h2 class="chapter-title">九九峰動物樂園 × 2026 台中耶誕嘉年華</h2>
+          </div>
+          <span class="chapter-badge berry">石虎家族壓軸見面會</span>
         </div>
         <div class="timeline">
           <div class="stop">
-            <div class="time-col">09:00</div>
-            <div class="stop-body">
-              <div class="stop-head">
-                <span class="stop-name">九九峰動物樂園（南投草屯）</span>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E4%B9%9D%E4%B9%9D%E5%B3%B0%E5%8B%95%E7%89%A9%E6%A8%82%E5%9C%92" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
-              </div>
-              <p class="stop-desc">走台 74 接國道 3／6 號約 40–45 分鐘。必玩 4 座大型天網鳥籠、恐龍之丘、可愛動物互動區（入園先拍互動時段表），約玩 3.5–4 小時。</p>
+            <div class="stop-meta">
+              <span class="stop-time">09:00</span>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E4%B9%9D%E4%B9%9D%E5%B3%B0%E5%8B%95%E7%89%A9%E6%A8%82%E5%9C%92" target="_blank" rel="noopener noreferrer">🗺️ 導航至九九峰</a>
             </div>
+            <h3 class="stop-title">九九峰動物樂園（南投草屯）</h3>
+            <p class="stop-desc">走台 74 接國道 3／6 號約 40–45 分鐘。必玩 4 座大型天網鳥籠、恐龍之丘、可愛動物互動區（入園先拍互動時段表），約玩 3.5–4 小時。</p>
           </div>
           <div class="stop">
-            <div class="time-col">13:30</div>
-            <div class="stop-body">
-              <div class="stop-head">
-                <span class="stop-name">草屯午餐 ＆ 順買方愫馨麻糬</span>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B9%E6%84%AB%E9%A6%A8%E8%8D%89%E5%B1%AF%E6%89%8B%E5%B7%A5%E9%BA%BB%E7%B3%AC" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
-              </div>
-              <p class="stop-desc">推薦「天利食堂草屯店」或「BUBU ART CAFE」；時間充裕可順遊車程 5 分鐘的「薰衣草森林南投九九峰園區（氦氣球樂園）」。</p>
+            <div class="stop-meta">
+              <span class="stop-time">13:30</span>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B9%E6%84%AB%E9%A6%A8%E8%8D%89%E5%B1%AF%E6%89%8B%E5%B7%A5%E9%BA%BB%E7%B3%AC" target="_blank" rel="noopener noreferrer">🗺️ 導航至草屯</a>
             </div>
+            <h3 class="stop-title">草屯午餐 ＆ 順買方愫馨麻糬</h3>
+            <p class="stop-desc">推薦「天利食堂草屯店」或「BUBU ART CAFE」；時間充裕可順遊車程 5 分鐘的「薰衣草森林南投九九峰園區（氦氣球樂園）」。</p>
           </div>
           <div class="stop">
-            <div class="time-col">16:00</div>
-            <div class="stop-body">
-              <div class="stop-head">
-                <span class="stop-name">台中中區停車 → 宮原眼科／第二市場</span>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E6%9F%B3%E5%B7%9D%E5%9C%B0%E4%B8%8B%E5%81%9C%E8%BB%8A%E5%A0%B4" target="_blank" rel="noopener noreferrer">🗺️ 停車</a>
-              </div>
-              <p class="stop-desc">務必 16:30 前停進「台中柳川地下停車場」避開假日塞車，先去宮原眼科吃冰或第二市場吃點熱食。</p>
+            <div class="stop-meta">
+              <span class="stop-time">16:00</span>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E6%9F%B3%E5%B7%9D%E5%9C%B0%E4%B8%8B%E5%81%9C%E8%BB%8A%E5%A0%B4" target="_blank" rel="noopener noreferrer">🗺️ 導航至停車場</a>
             </div>
+            <h3 class="stop-title">中區停好車 → 宮原眼科／第二市場</h3>
+            <p class="stop-desc">務必 <strong>16:30 前</strong>停進「台中柳川地下停車場」避開假日塞車，先去宮原眼科吃冰或第二市場吃點熱食墊胃。</p>
           </div>
           <div class="stop">
-            <div class="time-col">17:30</div>
-            <div class="stop-body">
-              <div class="stop-head">
-                <span class="stop-name">2026 台中耶誕嘉年華（夢幻童話・白兔先生）</span>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%88%8A%E5%8F%B0%E4%B8%AD%E7%81%AB%E8%BB%8A%E7%AB%99%E5%89%8D%E5%BB%A3%E5%A0%B4" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
-              </div>
-              <p class="stop-desc">順走：<strong>舊台中火車站前廣場</strong>（17m 主燈＋12/26 壓軸石虎家族「來虎＆樂虎」快閃見面會）→ <strong>綠川水岸</strong> → <strong>柳川水岸</strong>（17:30–21:30 每半小時一場水舞秀）。</p>
+            <div class="stop-meta">
+              <span class="stop-time">17:30</span>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%88%8A%E5%8F%B0%E4%B8%AD%E7%81%AB%E8%BB%8A%E7%AB%99%E5%89%8D%E5%BB%A3%E5%A0%B4" target="_blank" rel="noopener noreferrer">🗺️ 導航至主燈區</a>
             </div>
+            <h3 class="stop-title">2026 台中耶誕嘉年華（夢幻童話・白兔先生）</h3>
+            <p class="stop-desc">順走三燈區：<strong>舊台中火車站前廣場</strong>（17m 主燈＋12/26 壓軸石虎家族「來虎＆樂虎」快閃見面會）→ <strong>綠川水岸</strong> → <strong>柳川水岸</strong>（17:30–21:30 每半小時一場水舞秀）。</p>
           </div>
           <div class="stop">
-            <div class="time-col">20:30</div>
-            <div class="stop-body">
-              <div class="stop-head"><span class="stop-name">返回豐邑逢甲商旅（順買逢甲伴手禮）</span></div>
-              <p class="stop-desc">回飯店前可順手買短腿丫鹿可可曲奇、紅髮斑斑蝴蝶酥或 2度C 千層蛋糕當宵夜。</p>
-            </div>
+            <div class="stop-meta"><span class="stop-time">20:30</span></div>
+            <h3 class="stop-title">返回豐邑逢甲商旅（順買逢甲伴手禮）</h3>
+            <p class="stop-desc">回房前順手帶短腿丫鹿可可曲奇、紅髮斑斑蝴蝶酥或 2度C 千層蛋糕當宵夜。</p>
           </div>
         </div>
       </article>
 
-      <!-- Day 3 -->
-      <article class="card day-card" data-day-card="d3">
-        <div class="card-header">
-          <h2 class="card-title">Day 3｜12/27（日）退房北返新竹</h2>
-          <span class="tag gold">建議 14:30 前北上避塞車</span>
+      <!-- DAY 3 -->
+      <article class="chapter day-card" data-day-card="d3">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">CHAPTER 03 · 12/27（日）</div>
+            <h2 class="chapter-title">睡飽退房 → 順路小站 → 輕鬆北返新竹</h2>
+          </div>
+          <span class="chapter-badge gold">建議 14:30 前北上避塞車</span>
         </div>
         <div class="grid-2">
-          <div class="mini-card">
-            <div>
-              <div class="mini-top">
-                <span class="mini-title">選項 A｜中央公園 ＋ 臺中綠美圖</span>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%87%BA%E4%B8%AD%E7%B6%A0%E7%BE%8E%E5%9C%96" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
+          <div class="item-card-soft">
+            <div class="item-top">
+              <div>
+                <span class="item-tag">順路選項 A</span>
+                <div class="item-title">中央公園 ＋ 臺中綠美圖</div>
               </div>
-              <p class="mini-note" style="margin-top:6px;">飯店旁車程 8 分鐘！先在特色遊戲場放電，再免費逛 2026 純白新地標「臺中綠美圖」兒童閱覽區，之後上國道 1 號大雅交流道回新竹（約 1 小時）。</p>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%87%BA%E4%B8%AD%E7%B6%A0%E7%BE%8E%E5%9C%96" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
             </div>
+            <p class="item-desc">飯店旁車程 8 分鐘！先在特色遊戲場放電，再免費逛 2026 純白新地標「臺中綠美圖」兒童閱覽區，之後上國道 1 號大雅交流道回新竹（約 1 小時）。</p>
           </div>
-          <div class="mini-card">
-            <div>
-              <div class="mini-top">
-                <span class="mini-title">選項 B｜麗寶 Outlet Mall</span>
-                <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%BA%97%E5%AF%B6OUTLET+MALL" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
+          <div class="item-card-soft">
+            <div class="item-top">
+              <div>
+                <span class="item-tag">順路選項 B</span>
+                <div class="item-title">麗寶 Outlet Mall</div>
               </div>
-              <p class="mini-note" style="margin-top:6px;">退房直接上國道 1 號北上，下后里交流道即達！室內不怕冷風、餐廳多、可看摩天輪兼逛街，吃完午餐直接回新竹（約 45 分鐘）。</p>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%BA%97%E5%AF%B6OUTLET+MALL" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
             </div>
+            <p class="item-desc">退房直接上國道 1 號北上，下后里交流道就到！室內不怕冷風、餐廳多、可看摩天輪兼逛街，吃完午餐直接開回新竹（約 45 分鐘）。</p>
           </div>
         </div>
       </article>
@@ -568,149 +832,217 @@
     <!-- PANEL 2: FOOD -->
     <section id="panel-food" class="panel">
       <div class="pill-row">
-        <button class="pill active" data-food="all">全部美食</button>
-        <button class="pill" data-food="fengjia">逢甲夜市</button>
-        <button class="pill" data-food="fengyuan">豐原</button>
-        <button class="pill" data-food="caotun">草屯</button>
-        <button class="pill" data-food="city">勤美／中區</button>
+        <button type="button" class="pill active" data-food="all">全部美食</button>
+        <button type="button" class="pill" data-food="fengjia">逢甲夜市</button>
+        <button type="button" class="pill" data-food="fengyuan">豐原</button>
+        <button type="button" class="pill" data-food="caotun">草屯</button>
+        <button type="button" class="pill" data-food="city">勤美／中區</button>
       </div>
-      <div id="food-grid" class="grid-2" style="margin-top:10px;"></div>
+      <div id="food-grid" class="grid-2"></div>
     </section>
 
     <!-- PANEL 3: SOUVENIRS -->
     <section id="panel-souvenirs" class="panel">
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">🎁 必買伴手禮清單（點選打勾）</h2>
-          <span id="souvenir-count" class="tag">0 / 7</span>
+      <div class="chapter">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">SOUVENIR CHECKLIST</div>
+            <h2 class="chapter-title">🎁 必買伴手禮清單</h2>
+          </div>
+          <span id="souvenir-count" class="chapter-badge">0 / 7</span>
         </div>
-        <div class="progress-wrap"><div id="souvenir-bar" class="progress-bar"></div></div>
+        <div class="progress-track"><div id="souvenir-bar" class="progress-fill"></div></div>
         <div id="souvenir-list" class="check-list"></div>
       </div>
     </section>
 
     <!-- PANEL 4: LOGISTICS -->
     <section id="panel-logistics" class="panel">
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">🅿️ 重點停車場攻略</h2>
-          <span class="tag">一鍵開導航</span>
+      <div class="chapter">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">PARKING GUIDE</div>
+            <h2 class="chapter-title">🅿️ 重點停車場攻略</h2>
+          </div>
+          <span class="chapter-badge">一鍵開啟導航</span>
         </div>
         <div class="grid-2">
-          <div class="mini-card">
-            <div class="mini-top">
-              <span class="mini-title">中區｜台中柳川地下停車場（首推）</span>
+          <div class="item-card-soft">
+            <div class="item-top">
+              <div>
+                <span class="item-tag">中區耶誕嘉年華・首推</span>
+                <div class="item-title">台中柳川地下停車場</div>
+              </div>
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E6%9F%B3%E5%B7%9D%E5%9C%B0%E4%B8%8B%E5%81%9C%E8%BB%8A%E5%A0%B4" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
             </div>
-            <p class="mini-note">已翻新明亮、有電梯與親子車位，走路 3–5 分鐘到柳川水舞區。假日建議 16:30 前入場。</p>
+            <p class="item-desc">已翻新明亮、有電梯與親子車位，走路 3–5 分鐘到柳川水舞區。假日建議 16:30 前入場。</p>
           </div>
-          <div class="mini-card">
-            <div class="mini-top">
-              <span class="mini-title">中區｜大誠立體停車場</span>
+          <div class="item-card-soft">
+            <div class="item-top">
+              <div>
+                <span class="item-tag">中區耶誕嘉年華・備案</span>
+                <div class="item-title">大誠立體停車場</div>
+              </div>
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E8%AA%A0%E7%AB%8B%E9%AB%94%E5%81%9C%E8%BB%8A%E5%A0%B4+%E5%8F%B0%E4%B8%AD" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
             </div>
-            <p class="mini-note">鄰近第二市場與柳川水岸（步行約 4 分鐘），車位數多。</p>
+            <p class="item-desc">鄰近第二市場與柳川水岸（步行約 4 分鐘），車位數多。</p>
           </div>
-          <div class="mini-card">
-            <div class="mini-top">
-              <span class="mini-title">勤美｜市民廣場地下停車場</span>
+          <div class="item-card-soft">
+            <div class="item-top">
+              <div>
+                <span class="item-tag">勤美聖誕村</span>
+                <div class="item-title">市民廣場地下停車場</div>
+              </div>
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%B8%82%E6%B0%91%E5%BB%A3%E5%A0%B4%E5%9C%B0%E4%B8%8B%E5%81%9C%E8%BB%8A%E5%A0%B4+%E5%8F%B0%E4%B8%AD" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
             </div>
-            <p class="mini-note">出停車場直接接市民廣場與 PARK2 草悟廣場，推嬰兒車最省力。</p>
+            <p class="item-desc">出停車場直接接市民廣場與 PARK2 草悟廣場，推嬰兒車最輕鬆。</p>
           </div>
-          <div class="mini-card">
-            <div class="mini-top">
-              <span class="mini-title">后豐｜國豐路三段租車行（免費停）</span>
+          <div class="item-card-soft">
+            <div class="item-top">
+              <div>
+                <span class="item-tag">后豐鐵馬道・免費停</span>
+                <div class="item-title">國豐路三段租車行</div>
+              </div>
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E9%8C%B3%E7%A7%9F%E8%BB%8A+%E8%B1%90%E5%8E%9F%E5%BA%97" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
             </div>
-            <p class="mini-note">松錳、奇典、隧道口等租車行皆附免費停車場，停好車直接牽電動親子車上路。</p>
+            <p class="item-desc">松錳、奇典、隧道口等租車行皆附免費停車場，停好車直接牽電動親子車上路。</p>
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">🎟️ 門票優惠 ＆ 租車資訊</h2>
-        </div>
-        <div class="mini-card" style="margin-bottom:10px;">
-          <div class="mini-title">九九峰動物樂園（每日 09:00–18:00，17:00 最後入園）</div>
-          <p class="mini-note">
-            • <strong>現場票價</strong>：全票 560 元｜學生 360 元｜博愛 280 元｜<strong>未滿 3 歲或 100cm 以下免費</strong>。<br />
-            • <strong>壽星優惠</strong>：12/26 當日壽星本人＋1 名陪同各 280 元（須帶證件）。<br />
-            • <strong>線上購票</strong>：Klook／KKday 先買免排隊，也可搭配「薰衣草森林氦氣球樂園」雙園套票。
-          </p>
-          <div class="btn-row">
-            <a class="btn-outline" href="https://www.klook.com/zh-TW/activity/80093-jojozoopark-nantou/" target="_blank" rel="noopener noreferrer">Klook 購票 ↗</a>
-            <a class="btn-outline" href="https://www.kkday.com/zh-tw/product/140551-nantou-caotun-jiujiufeng-animal-park-starbucks-fb-voucher-shude-banshan-dreamworks-nantou-taiwan" target="_blank" rel="noopener noreferrer">KKday 購票 ↗</a>
+      <div class="chapter">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">TICKETS & RENTAL</div>
+            <h2 class="chapter-title">🎟️ 門票優惠 ＆ 租車資訊</h2>
           </div>
         </div>
-        <div class="mini-card">
-          <div class="mini-title">后豐鐵馬道租車（松錳 / 奇典 / 隧道口）</div>
-          <p class="mini-note">
+        <div class="item-card-soft" style="margin-bottom:14px;">
+          <div class="item-title">九九峰動物樂園（每日 09:00–18:00，17:00 最後入園）</div>
+          <p class="item-desc">
+            • <strong>現場票價</strong>：全票 560 元｜學生 360 元｜博愛 280 元｜<strong>未滿 3 歲或 100cm 以下免費</strong>。<br />
+            • <strong>壽星優惠</strong>：12/26 當日壽星本人＋1 名陪同各 280 元（須帶證件）。<br />
+            • <strong>線上購票</strong>：Klook／KKday 先買免排隊，也可搭「薰衣草森林氦氣球樂園」雙園套票。
+          </p>
+          <div class="btn-row">
+            <a class="btn-outline" href="https://www.klook.com/zh-TW/activity/80093-jojozoopark-nantou/" target="_blank" rel="noopener noreferrer">Klook 線上購票 ↗</a>
+            <a class="btn-outline" href="https://www.kkday.com/zh-tw/product/140551-nantou-caotun-jiujiufeng-animal-park-starbucks-fb-voucher-shude-banshan-dreamworks-nantou-taiwan" target="_blank" rel="noopener noreferrer">KKday 線上購票 ↗</a>
+          </div>
+        </div>
+        <div class="item-card-soft">
+          <div class="item-title">后豐鐵馬道租車（松錳 / 奇典 / 隧道口）</div>
+          <p class="item-desc">
             • 推薦租<strong>兩輪電動親子車（約 300–400 元）</strong>，過花梁鋼橋與九號隧道最穩最省力。<br />
-            • 我們排在 <strong>12/25（五）平日</strong>，完美避開假日四輪車管制與塞車潮！
+            • 排在 <strong>12/25（五）平日</strong>，完美避開假日四輪車管制與人潮！
           </p>
         </div>
       </div>
     </section>
 
-    <!-- PANEL 5: RAIN & PACKING -->
+    <!-- PANEL 5: RAIN & CHECKLIST -->
     <section id="panel-checklist" class="panel">
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">🌧️ 變天／強風「全室內備案」</h2>
+      <div class="chapter">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">INDOOR BACKUP</div>
+            <h2 class="chapter-title">🌧️ 變天／強風「全室內備案」</h2>
+          </div>
         </div>
         <div class="grid-2">
-          <div class="mini-card">
-            <div class="mini-top">
-              <span class="mini-title">國立自然科學博物館（科博館）</span>
+          <div class="item-card-soft">
+            <div class="item-top">
+              <div class="item-title">國立自然科學博物館（科博館）</div>
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E7%AB%8B%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%B8%E5%8D%9A%E7%89%A9%E9%A4%A8" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
             </div>
-            <p class="mini-note">會動大暴龍＋科學中心互動區，就在勤美旁，半天無縫銜接。</p>
+            <p class="item-desc">會動大暴龍＋科學中心互動區，就在勤美旁，半天無縫銜接。</p>
           </div>
-          <div class="mini-card">
-            <div class="mini-top">
-              <span class="mini-title">臺中綠美圖（圖書館＋美術館）</span>
+          <div class="item-card-soft">
+            <div class="item-top">
+              <div class="item-title">臺中綠美圖（圖書館＋美術館）</div>
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E8%87%BA%E4%B8%AD%E7%B6%A0%E7%BE%8E%E5%9C%96" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
             </div>
-            <p class="mini-note">離飯店 8 分鐘！免費兒童閱覽空間明亮舒適，躲風避雨首選。</p>
+            <p class="item-desc">離飯店 8 分鐘！免費兒童閱覽空間明亮舒適，躲風避雨首選。</p>
           </div>
-          <div class="mini-card">
-            <div class="mini-top">
-              <span class="mini-title">台中海洋館（梧棲）</span>
+          <div class="item-card-soft">
+            <div class="item-top">
+              <div class="item-title">台中海洋館（梧棲）</div>
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E4%B8%AD%E6%B5%B7%E6%B4%8B%E9%A4%A8" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
             </div>
-            <p class="mini-note">全室內水族館＋8 公尺巨型水母缸，可順逛台中港三井 Outlet。</p>
+            <p class="item-desc">全室內水族館＋8 公尺巨型水母缸，可順逛台中港三井 Outlet。</p>
           </div>
-          <div class="mini-card">
-            <div class="mini-top">
-              <span class="mini-title">麗寶 Outlet Mall</span>
+          <div class="item-card-soft">
+            <div class="item-top">
+              <div class="item-title">麗寶 Outlet Mall</div>
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%BA%97%E5%AF%B6OUTLET+MALL" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
             </div>
-            <p class="mini-note">就在后豐鐵馬道附近與北返動線上，吃飯逛街遛小孩一站搞定。</p>
+            <p class="item-desc">就在后豐鐵馬道附近與北返動線上，吃飯逛街遛小孩一站搞定。</p>
           </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">🧳 冬季親子行李清單（自動記憶）</h2>
-          <span id="packing-count" class="tag">0 / 10</span>
+      <div class="chapter">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">PACKING CHECKLIST</div>
+            <h2 class="chapter-title">🧳 冬季親子行李清單</h2>
+          </div>
+          <span id="packing-count" class="chapter-badge">0 / 10</span>
         </div>
-        <div class="progress-wrap"><div id="packing-bar" class="progress-bar"></div></div>
+        <div class="progress-track"><div id="packing-bar" class="progress-fill"></div></div>
         <div id="packing-list" class="check-list"></div>
-        <form id="add-packing-form" class="add-row">
+        <form id="add-packing-form" class="add-form">
           <input id="new-packing-input" type="text" placeholder="新增自訂項目（例如：奶瓶、尿布、常用藥）" />
           <button type="submit">＋ 新增</button>
         </form>
       </div>
     </section>
 
-    <p class="footer-note">🎄 祝一家三口 2026 台中聖誕小旅行平安開心！</p>
   </main>
 
+  <footer>
+    🎄 祝一家三口 2026 台中聖誕小旅行平安開心！
+  </footer>
+
   <script>
-    const STORAGE_KEY = 'taichung_xmas_2026_webapp_v1';
+    // Gentle twinkling snow/starlight particles on hero canvas
+    (function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, flakes = [];
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+        flakes = Array.from({ length: 42 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 2.2 + 0.8,
+          vy: Math.random() * 0.45 + 0.15,
+          vx: (Math.random() - 0.5) * 0.25,
+          a: Math.random() * 0.65 + 0.25
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx;
+          if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+          if (f.x > w) f.x = 0;
+          if (f.x < 0) f.x = w;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 243, 205, ${f.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+
+    // State & Persistence
+    const STORAGE_KEY = 'taichung_xmas_2026_editorial_v1';
     const defaultPacking = [
       { id: 'p1', text: '防風厚外套（大人＋小孩，晚上水岸風冷）' },
       { id: 'p2', text: '毛帽、圍巾、暖暖包（冷氣團必備）' },
@@ -723,14 +1055,30 @@
       { id: 'p9', text: '個人盥洗備品（飯店多不主動提供）' },
       { id: 'p10', text: '折疊環保購物袋（裝逢甲夜市＆伴手禮）' }
     ];
-
     const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
-      souvenirs: {},
-      packing: {},
-      customPacking: []
+      souvenirs: {}, packing: {}, customPacking: [], largeText: false
     };
     if (!state.customPacking) state.customPacking = [];
     const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+    // Font Size Toggle
+    const fontBtn = document.getElementById('font-toggle');
+    function applyFont() {
+      document.documentElement.classList.toggle('large-text', !!state.largeText);
+      fontBtn.classList.toggle('on', !!state.largeText);
+      fontBtn.textContent = state.largeText ? 'A 標準字' : 'A+ 大字';
+    }
+    fontBtn.addEventListener('click', () => {
+      state.largeText = !state.largeText;
+      saveState();
+      applyFont();
+    });
+    applyFont();
+
+    // Jump to itinerary button
+    document.getElementById('jump-itinerary').addEventListener('click', () => {
+      document.getElementById('nav-anchor').scrollIntoView({ behavior: 'smooth' });
+    });
 
     // Main Tabs
     const tabBtns = document.querySelectorAll('.tab-btn');
@@ -739,7 +1087,7 @@
       btn.addEventListener('click', () => {
         tabBtns.forEach(b => b.classList.toggle('active', b === btn));
         panels.forEach(p => p.classList.toggle('active', p.id === `panel-${btn.dataset.tab}`));
-        window.scrollTo({ top: document.querySelector('.nav-wrap').offsetTop - 2, behavior: 'smooth' });
+        document.getElementById('nav-anchor').scrollIntoView({ behavior: 'smooth' });
       });
     });
 
@@ -756,7 +1104,7 @@
       });
     });
 
-    // Food data & filter
+    // Food Data & Filter
     const foods = [
       { area: 'fengjia', tag: '逢甲必吃', name: '明倫蛋餅', note: '餅皮微甜軟 Q，小孩吃原味超愛、大人必加甜辣醬。', map: '明倫蛋餅 逢甲' },
       { area: 'fengjia', tag: '逢甲必吃', name: '溫家地瓜球', note: '超大顆又酥脆，小朋友邊逛邊吃最開心。', map: '溫家地瓜球 逢甲' },
@@ -764,31 +1112,28 @@
       { area: 'fengjia', tag: '逢甲必吃', name: '日船章魚小丸子（總店）', note: '逢甲發跡經典排隊美食，外酥內軟。', map: '日船章魚小丸子 逢甲' },
       { area: 'fengjia', tag: '逢甲必吃', name: '官芝霖大腸包小腸', note: '經典逢甲老攤，口味多元超涮嘴。', map: '官芝霖大腸包小腸' },
       { area: 'fengjia', tag: '逢甲必吃', name: '北回木瓜牛奶', note: '濃郁香甜，配夜市炸物超解膩。', map: '北回木瓜牛奶 逢甲' },
-      { area: 'fengyuan', tag: '豐原親子', name: '梨子咖啡館（豐原店）', note: '明亮寬敞親子友善餐廳，有兒童餐、繪本與沙坑區（建議訂位）。', map: '梨子咖啡館 豐原店' },
+      { area: 'fengyuan', tag: '豐原親子餐廳', name: '梨子咖啡館（豐原店）', note: '明亮寬敞親子友善餐廳，有兒童餐、繪本與沙坑區（建議訂位）。', map: '梨子咖啡館 豐原店' },
       { area: 'fengyuan', tag: '豐原小吃', name: '豐原廟東夜市', note: '清水排骨麵、正老牌肉丸、金樹鳳梨冰一次吃齊。', map: '豐原廟東夜市' },
       { area: 'fengyuan', tag: '鐵馬道旁', name: '榮町雜貨店 / 200 days', note: '騎車中途吃古早味湯麵、懷舊零食或古早味芋仔冰。', map: '200 days 豐原' },
-      { area: 'caotun', tag: '草屯親子', name: '天利食堂（草屯店）', note: '絹豆腐鍋與日式丼飯，有兒童座椅餐具，冷天喝熱湯超舒服。', map: '天利食堂 草屯店' },
-      { area: 'caotun', tag: '草屯親子', name: 'BUBU ART CAFE', note: '草屯特色親子咖啡館，可讓小朋友體驗動手畫吐司 DIY。', map: 'BUBU ART CAFE 草屯' },
+      { area: 'caotun', tag: '草屯親子餐廳', name: '天利食堂（草屯店）', note: '絹豆腐鍋與日式丼飯，有兒童座椅餐具，冷天喝熱湯超舒服。', map: '天利食堂 草屯店' },
+      { area: 'caotun', tag: '草屯親子咖啡', name: 'BUBU ART CAFE', note: '草屯特色親子咖啡館，可讓小朋友體驗動手畫吐司 DIY。', map: 'BUBU ART CAFE 草屯' },
       { area: 'city', tag: '勤美周邊', name: '金典綠園道商場餐廳', note: '勤美草悟道旁，餐廳多、停車與育嬰室設施完善。', map: '金典綠園道商場' },
       { area: 'city', tag: '中區必吃', name: '宮原眼科 / 第四信用合作社', note: '浮誇冰淇淋配乳酪蛋糕與土鳳梨酥，看耶誕燈飾前必吃！', map: '宮原眼科' },
       { area: 'city', tag: '中區必吃', name: '台中第二市場', note: '滷肉飯、菜頭粿、老賴紅茶，經典舊城古早味。', map: '台中第二市場' }
     ];
-
     function renderFoods(filter = 'all') {
       const grid = document.getElementById('food-grid');
       const list = filter === 'all' ? foods : foods.filter(f => f.area === filter);
       grid.innerHTML = list.map(f => `
-        <div class="mini-card">
-          <div>
-            <div class="mini-top">
-              <div>
-                <span class="tag" style="margin-bottom:4px;display:inline-block;">${f.tag}</span>
-                <div class="mini-title">${f.name}</div>
-              </div>
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.map)}" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
+        <div class="item-card">
+          <div class="item-top">
+            <div>
+              <span class="item-tag">${f.tag}</span>
+              <div class="item-title">${f.name}</div>
             </div>
-            <p class="mini-note" style="margin-top:6px;">${f.note}</p>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.map)}" target="_blank" rel="noopener noreferrer">🗺️ 導航</a>
           </div>
+          <p class="item-desc">${f.note}</p>
         </div>
       `).join('');
     }
@@ -811,7 +1156,6 @@
       { id: 's6', area: '勤美', name: '今日蜜麻花之家', note: '手工蜜麻花香酥不黏牙', map: '今日蜜麻花之家 台中' },
       { id: 's7', area: '草屯', name: '方愫馨草屯手工麻糬', note: '去九九峰順買，招牌長條綜合麻糬', map: '方愫馨草屯手工麻糬' }
     ];
-
     function renderSouvenirs() {
       const box = document.getElementById('souvenir-list');
       let done = 0;
@@ -819,11 +1163,11 @@
         const checked = !!state.souvenirs[s.id];
         if (checked) done++;
         return `
-          <label class="check-item">
+          <label class="check-row">
             <div class="check-left">
               <input type="checkbox" data-sid="${s.id}" ${checked ? 'checked' : ''} />
-              <div class="check-text ${checked ? 'done' : ''}">
-                <div style="font-weight:700;">[${s.area}] ${s.name}</div>
+              <div class="${checked ? 'is-done' : ''}">
+                <div class="check-main">[${s.area}] ${s.name}</div>
                 <div class="check-sub">${s.note}</div>
               </div>
             </div>
@@ -843,7 +1187,7 @@
     }
     renderSouvenirs();
 
-    // Packing checklist
+    // Packing
     function renderPacking() {
       const box = document.getElementById('packing-list');
       const all = [...defaultPacking, ...state.customPacking];
@@ -853,10 +1197,10 @@
         if (checked) done++;
         const isCustom = item.id.startsWith('c_');
         return `
-          <label class="check-item">
+          <label class="check-row">
             <div class="check-left">
               <input type="checkbox" data-pid="${item.id}" ${checked ? 'checked' : ''} />
-              <span class="check-text ${checked ? 'done' : ''}">${item.text}</span>
+              <span class="check-main ${checked ? 'is-done' : ''}" style="font-weight:500;">${item.text}</span>
             </div>
             ${isCustom ? `<button type="button" class="del-btn" data-del="${item.id}" title="刪除">✕</button>` : ''}
           </label>
